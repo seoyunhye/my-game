@@ -1,0 +1,755 @@
+:root {
+  --paper: #F8F7F2;
+  --ink: #171717;
+  --line: #C8C3B8;
+  --red: #C74335;
+  --ticket: #FFFDF5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Pretendard, "Apple SD Gothic Neo", Arial, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: inherit;
+  padding: 11px 16px;
+  font-weight: 700;
+}
+
+button:hover,
+button.selected {
+  background: var(--ink);
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #074CA1;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+}
+
+.primary:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+
+/* 헤더 및 메뉴 */
+
+header {
+  max-width: 1240px;
+  margin: auto;
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.brand {
+  font-size: 36px;
+  font-weight: 950;
+  font-style: italic;
+  letter-spacing: -2px;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.brand span,
+h1 span {
+  color: var(--red);
+}
+
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-style: normal;
+  margin-top: 7px;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+}
+
+nav button {
+  border: 0;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 24px 30px 60px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+
+/* 스포츠 매거진 홈 */
+
+.edition,
+.section-heading,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.edition {
+  font-size: 11px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid;
+  padding-bottom: 12px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 28px 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+h1 {
+  font-family: Arial, sans-serif;
+  font-size: clamp(60px, 9vw, 130px);
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+  margin: 28px 0;
+}
+
+h2, h3 {
+  font-family: Arial, sans-serif;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(24px, 4vw, 42px);
+}
+
+.hero-photo {
+  min-height: 330px;
+  background: #252525;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  padding: 20px;
+  color: white;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 60%, #0009);
+  z-index: -1;
+}
+
+.hero-photo small {
+  letter-spacing: 2px;
+}
+
+.field {
+  position: absolute;
+  inset: 12%;
+  border: 2px solid #FFFFFF55;
+  transform: rotate(-12deg);
+  z-index: -1;
+}
+
+.field::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  border-left: 2px solid #FFFFFF55;
+}
+
+.field::after {
+  content: "";
+  position: absolute;
+  width: 30%;
+  aspect-ratio: 1;
+  border: 2px solid #FFFFFF55;
+  border-radius: 50%;
+  left: 35%;
+  top: 30%;
+}
+
+.section-heading {
+  border-top: 3px solid;
+  margin: 28px 0 18px;
+  padding-top: 14px;
+}
+
+.section-heading span {
+  font-size: 13px;
+  color: #666;
+}
+
+.section-heading button {
+  border: 0;
+}
+
+
+/* 매거진 통계 숫자 */
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid;
+}
+
+.number {
+  padding: 20px;
+  border-right: 1px solid;
+}
+
+.number:last-child {
+  border: 0;
+}
+
+.number strong {
+  display: block;
+  font-size: clamp(34px, 6vw, 78px);
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+
+.number:last-child strong {
+  color: var(--red);
+}
+
+.number small {
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+
+/* 티켓 아카이브 */
+
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ticket {
+  background: var(--ticket);
+  border: 1px solid var(--line);
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 0.15s;
+}
+
+.ticket:hover {
+  transform: translateY(-3px);
+}
+
+.ticket-photo {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  display: block;
+}
+
+.ticket-body {
+  padding: 17px;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ticket h3 {
+  font-size: 16px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.score {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.stamp {
+  border: 2px solid currentColor;
+  padding: 3px 6px;
+  font-size: 12px;
+  transform: rotate(-7deg);
+  display: inline-block;
+}
+
+.ticket-meta {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.7;
+}
+
+
+/* 장식용 바코드 */
+
+.barcode {
+  height: 23px;
+  width: 90px;
+  background: repeating-linear-gradient(
+    90deg,
+    #171717 0 2px,
+    transparent 2px 4px,
+    #171717 4px 5px,
+    transparent 5px 8px
+  );
+}
+
+
+/* 종목별 티켓 절취 부분 */
+
+.ticket-stub {
+  position: relative;
+  background: var(--sport);
+  color: white;
+  padding: 15px 17px;
+  border-top: 2px dashed #FFF9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.ticket-stub::before {
+  left: -8px;
+}
+
+.ticket-stub::after {
+  right: -8px;
+}
+
+.ticket-stub small {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  margin-top: 5px;
+}
+
+
+/* AI 티켓 발급소 */
+
+.form-layout,
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.upload-panel,
+.form-panel,
+.report-grid article {
+  border: 1px solid;
+  padding: 24px;
+  background: var(--ticket);
+}
+
+.upload {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  border: 2px dashed var(--line);
+  cursor: pointer;
+  text-align: center;
+  background: #EEEAE1;
+}
+
+.upload img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+}
+
+.upload span {
+  font-size: 22px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+input:not([type=file]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 12px;
+  color: var(--ink);
+  margin-top: 6px;
+  border-radius: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-panel .primary {
+  width: 100%;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.prediction {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.prediction .bar-track {
+  margin: 4px 0 8px;
+}
+
+
+/* 티켓 캘린더 */
+
+.calendar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.weekday,
+.day {
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  min-width: 0;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.day {
+  min-height: 85px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.day.today {
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+
+.day.selected {
+  background: #E4DFD3;
+  color: var(--ink);
+}
+
+.mini-ticket {
+  display: block;
+  background: var(--sport);
+  color: white;
+  font-size: 10px;
+  padding: 4px 6px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+
+/* 시즌 리포트 */
+
+.bar-track {
+  height: 12px;
+  background: #E5E0D5;
+  margin: 6px 0 16px;
+}
+
+.bar-track i {
+  display: block;
+  height: 100%;
+  background: var(--sport);
+}
+
+.months {
+  display: flex;
+  gap: 6px;
+  height: 220px;
+  align-items: end;
+  padding-top: 20px;
+}
+
+.month {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  height: 100%;
+  font-size: 10px;
+  gap: 5px;
+}
+
+.month i {
+  display: block;
+  width: 80%;
+  background: var(--red);
+  min-height: 2px;
+}
+
+.report-grid {
+  margin-top: 25px;
+}
+
+.report-grid h3 {
+  margin-bottom: 20px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 35px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  color: #666;
+}
+
+
+/* 푸터 */
+
+footer {
+  max-width: 1180px;
+  margin: auto;
+  border-top: 1px solid;
+  padding: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+
+/* 티켓 상세보기 */
+
+dialog {
+  border: 1px solid;
+  width: min(620px, 94vw);
+  max-height: 90vh;
+  background: var(--paper);
+  padding: 25px;
+}
+
+dialog::backdrop {
+  background: #0009;
+}
+
+.close {
+  float: right;
+  font-size: 20px;
+  padding: 3px 10px;
+}
+
+.detail-photo {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin-top: 15px;
+}
+
+.memo {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  padding: 12px 20px;
+  z-index: 10;
+  display: none;
+  max-width: 90vw;
+}
+
+
+/* 반응형 디자인 */
+
+@media (max-width: 800px) {
+
+  header {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  nav button {
+    padding: 8px 3px;
+    font-size: 10px;
+  }
+
+  main {
+    padding: 15px 18px 40px;
+  }
+
+  .hero {
+    gap: 15px;
+  }
+
+  .hero-photo {
+    min-height: 230px;
+  }
+
+  .tickets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-layout,
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .number {
+    padding: 12px;
+  }
+
+  .day {
+    min-height: 65px;
+    padding: 5px;
+  }
+
+  .mini-ticket {
+    font-size: 9px;
+    padding: 2px;
+  }
+
+  .section-heading span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-photo {
+    min-height: 180px;
+  }
+
+  .tickets {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    font-size: 30px;
+  }
+
+  .section-heading {
+    align-items: start;
+  }
+
+  .number small {
+    font-size: 9px;
+  }
+
+  footer span {
+    display: none;
+  }
+}

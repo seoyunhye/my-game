@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MY GAME. — The Matchday Journal</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="#home" data-page="home">
+    MY GAME<span>.</span>
+    <small>THE MATCHDAY JOURNAL</small>
+  </a>
+
+  <nav>
+    <button data-page="home">01 HOME</button>
+    <button data-page="archive">02 TICKETS</button>
+    <button data-page="calendar">03 CALENDAR</button>
+    <button data-page="stats">04 REPORT</button>
+  </nav>
+
+  <button class="primary" data-page="add">+ 티켓 발급</button>
+</header>
+
+<main>
+
+  <!-- 홈 -->
+  <section id="home" class="page active">
+
+    <div class="edition">
+      THE PERSONAL SPORTS JOURNAL
+      <span id="editionYear"></span>
+    </div>
+
+    <div class="hero">
+      <div>
+        <p class="eyebrow">THE MATCHDAY JOURNAL / VOL. 01</p>
+
+        <h1>EVERY<br>GAME<br>COUNTS<span>.</span></h1>
+
+        <p>경기가 끝나도, 기억은 남으니까.</p>
+
+        <button class="primary" data-page="add">
+          ISSUE A NEW TICKET ↗
+        </button>
+      </div>
+
+      <div id="heroPhoto" class="hero-photo">
+        <div class="field"></div>
+        <small>THE VIEW FROM MY SEAT.</small>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h2>SEASON REPORT</h2>
+      <span>나의 직관 성적표</span>
+    </div>
+
+    <div id="homeStats" class="numbers"></div>
+
+    <div class="section-heading">
+      <h2>RECENT TICKETS</h2>
+      <button data-page="archive">전체보기 ↗</button>
+    </div>
+
+    <div id="recentRecords" class="tickets"></div>
+
+  </section>
+
+
+  <!-- AI 티켓 발급 -->
+  <section id="add" class="page">
+
+    <div class="section-heading">
+      <h2 id="formTitle">TICKET OFFICE</h2>
+      <span>AI 직관 티켓 발급소</span>
+    </div>
+
+    <form id="recordForm">
+
+      <div class="form-layout">
+
+        <div class="upload-panel">
+
+          <p class="eyebrow">01 / AI PHOTO SCAN</p>
+
+          <label class="upload" for="photoInput">
+            <img id="preview" hidden alt="직관 사진">
+            <span id="uploadHint">＋<br>직관 사진 선택</span>
+          </label>
+
+          <input id="photoInput" type="file" accept="image/*" hidden>
+
+          <p id="aiStatus" aria-live="polite">
+            사진을 올리면 AI가 종목을 분석합니다.
+          </p>
+
+          <div id="predictionList"></div>
+
+        </div>
+
+        <div class="form-panel">
+
+          <p class="eyebrow">02 / MATCH INFORMATION</p>
+
+          <label>
+            스포츠 종목
+            <select id="sport" required>
+              <option value="Baseball">야구</option>
+              <option value="Basketball">농구</option>
+              <option value="Volleyball">배구</option>
+              <option value="Football">축구</option>
+              <option value="Other">기타</option>
+            </select>
+          </label>
+
+          <label>
+            직관 날짜
+            <input type="date" id="gameDate" required>
+          </label>
+
+          <label>
+            경기장
+            <input id="stadium" required placeholder="경기장 이름">
+          </label>
+
+          <div id="matchFields">
+
+            <div class="pair">
+              <label>
+                응원팀
+                <input id="myTeam" placeholder="응원팀">
+              </label>
+
+              <label>
+                상대팀
+                <input id="opponent" placeholder="상대팀">
+              </label>
+            </div>
+
+            <p id="scoreLabel">경기 점수</p>
+
+            <div class="pair">
+              <input id="myScore" aria-label="응원팀 점수"
+                     type="number" min="0" placeholder="0">
+
+              <input id="opponentScore" aria-label="상대팀 점수"
+                     type="number" min="0" placeholder="0">
+            </div>
+
+            <p id="resultText"></p>
+
+          </div>
+
+          <label>
+            직관 후기
+            <textarea id="memo" rows="4"
+              placeholder="오늘의 기억을 남겨보세요."></textarea>
+          </label>
+
+          <button class="primary" id="saveButton" type="submit">
+            티켓 발급하기 ↗
+          </button>
+
+          <button id="cancelEdit" type="button" hidden>
+            수정 취소
+          </button>
+
+        </div>
+      </div>
+    </form>
+
+  </section>
+
+
+  <!-- 티켓 기록 -->
+  <section id="archive" class="page">
+
+    <div class="section-heading">
+      <h2>TICKET ARCHIVE</h2>
+      <span>나만의 티켓 컬렉션</span>
+    </div>
+
+    <input id="searchInput" type="search"
+           placeholder="팀, 경기장, 후기 검색">
+
+    <div id="filters" class="filters"></div>
+
+    <div id="recordList" class="tickets"></div>
+
+  </section>
+
+
+  <!-- 캘린더 -->
+  <section id="calendar" class="page">
+
+    <div class="section-heading">
+      <h2>MATCH CALENDAR</h2>
+      <span>직관의 발자취</span>
+    </div>
+
+    <div class="calendar-top">
+      <button id="prevMonth">←</button>
+      <h3 id="calendarTitle"></h3>
+      <button id="nextMonth">→</button>
+    </div>
+
+    <div id="calendarGrid" class="calendar"></div>
+
+    <div class="section-heading">
+      <h2 id="calendarRecordTitle">MATCH DAY</h2>
+    </div>
+
+    <div id="calendarRecords" class="tickets"></div>
+
+  </section>
+
+
+  <!-- 통계 -->
+  <section id="stats" class="page">
+
+    <div class="section-heading">
+      <h2>SEASON REPORT</h2>
+      <span>숫자로 보는 나의 직관</span>
+    </div>
+
+    <div id="statSummary" class="numbers"></div>
+
+    <div class="report-grid">
+
+      <article>
+        <h3>SPORT BREAKDOWN</h3>
+        <div id="sportChart"></div>
+      </article>
+
+      <article>
+        <h3 id="monthTitle">MONTHLY ATTENDANCE</h3>
+        <div id="monthChart" class="months"></div>
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  MY GAME. / EVERY GAME COUNTS.
+  <span>PERSONAL MATCHDAY ARCHIVE</span>
+</footer>
+
+<dialog id="detailDialog">
+  <button id="closeDetail" class="close" aria-label="닫기">×</button>
+  <div id="detailContent"></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+</body>
+</html>
